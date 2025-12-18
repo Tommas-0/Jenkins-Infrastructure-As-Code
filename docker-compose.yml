@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  jenkins:
+    build: .
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      - USER_CHOCOLATEEN_PASSWORD=root
+      - USER_VAUGIE_G_PASSWORD=root
+      - USER_I_DONT_KNOW_PASSWORD=root
+      - USER_NASSO_PASSWORD=root
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  jenkins_home:
